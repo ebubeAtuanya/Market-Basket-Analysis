@@ -6,6 +6,8 @@
 
 E-commerce teams often rely on intuition or raw sales volume when setting up "Frequently Bought Together" recommendations, risking wasted marketing spend on already popular items rather than true cross sell pairs. This Analysis revealed a 6.2x order spend gap between multi item and single item orders. Customers who pick more than one item spend 143k Naira per order (Multi Item AOV), compared to 23K Naira for single item orders (Single Item AOV). Also, 47.09% of all orders contain multiple items(Multi Item Order%), meaning more than half of all transactions are single item orders that is an immediate cross sell opportunity. Converting just 10% of these single item orders to add one more thing to their order, would generate 367.88M Naira in incremental revenue without customer acquisition spend.
 
+![Dashboard Overview](images/marketbasketOverview.png)
+
 # DETAILED FINDINGS AND STRATEGIC PAIRINGS
 
 **1. High Volume Does Not Equal High Margin(Mama Gold Parboiled Rice 10kg and Kings Vegetable Cooking Oil 3L):** Despite our top pair products leading in volume (2812 orders together) with strong organic demand (7.83 lift) and 167k in revenue, but thin 16.0% profit margin. Nearly two thirds (64.78% Confidence) of customers who buy Mama Gold Parboiled Rice 10kg automatically add Kings Vegetable Cooking Oil 3L. Because customers already buy these essentials together naturally, the business should avoid spending on ads or discounts and instead promote via checkout placement to protect margins.
