@@ -6,7 +6,7 @@
 
 E-commerce teams often rely on intuition or raw sales volume when setting up "Frequently Bought Together" recommendations, risking wasted marketing spend on already popular items rather than true cross sell pairs. This Analysis revealed a 6.2x order spend gap between multi item and single item orders. Customers who pick more than one item spend 143k Naira per order (Multi Item AOV), compared to 23K Naira for single item orders (Single Item AOV). Also, 47.09% of all orders contain multiple items(Multi Item Order%), meaning more than half of all transactions are single item orders that is an immediate cross sell opportunity. Converting just 10% of these single item orders to add one more thing to their order, would generate 367.88M Naira in incremental revenue without customer acquisition spend.
 
-![Dashboard Overview](images/marketbasketOverview.png)
+![Dashboard Overview](https://github.com/ebubeAtuanya/Market-Basket-Analysis/blob/main/Images/marketbasketOverview.png)
 
 # DETAILED FINDINGS AND STRATEGIC PAIRINGS
 
@@ -17,6 +17,9 @@ E-commerce teams often rely on intuition or raw sales volume when setting up "Fr
 **3. High Lift "Hidden Gem"(Lenovo Thinkpad14 and Logitech Optical Mouse despite):** Despite smaller overall store volume (0.42% Support and 282 orders together), this pair exhibits the strongest behavioral link catalog (14.32x Lift), with over half (53.31% Confidence) of Lenovo ThinkPad 14 buyers adding the Logitech Optical Mouse. Because its profit margin is thin (12.5%), discounting would erode profit. Deploy automated "Customers Also Bought" product page widgets to capture high intent add on sales at full prices.
 
 **4.High Revenue Does Not Equal High Margin(Iphone pair 13 286Gb and Tempered Glass Screen Protector):** Despite moderate order volume (465 orders), this high ticket pairing generates the highest total pair revenue in the store (388k) with a massive 9.03x Lift and 54.83% Confidence(more than half of Iphone 13 256GB buyers add the Tempered Glass Screen Protector). Because its profit margin is thin (11.0%), discounting would wipe out profitability. Feature this pair prominently in full price suggestion in the shopping cart to boost total sales without cutting into its thin profit margin.
+
+**DEFAULT: SORTED BY ORDERS TOGETHER(DESC)**
+![Dashboard Overview](https://github.com/ebubeAtuanya/Market-Basket-Analysis/blob/main/Images/tableOverview.png)
 
 # DATA MODELING & METHODOLOOGY 
 
@@ -29,3 +32,5 @@ To evaluate all product combinations dynamically without exploding the fact tabl
 **. Disconnected Combination Table ( Product Pair ):** Generated unique non-repeating pairs across all 42 distinct products using [ID_A] < [ID_B] (861 combinations), eliminating duplicate reverse pairs (A + B VS B + A) and self pairings.
 
 **. Centralized Measure Table (_Measures):** Organized all dynamic KPIs, basket metrics, and scenario projections into a dedicated measure folder.
+
+![Dashboard Overview](https://github.com/ebubeAtuanya/Market-Basket-Analysis/blob/main/Images/DataModel.png)
