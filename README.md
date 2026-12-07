@@ -1,10 +1,29 @@
 # MARKET BASKET ANALYSIS AND CROSS SELL STRATERGY REPORT
+
 **DATA SOURCE: AI PROMPT**
+
 **EXECUTIVE SUMMARY**
+
 E-commerce teams often rely on intuition or raw sales volume when setting up "Frequently Bought Together" recommendations, risking wasted marketing spend on already popular items rather than true cross sell pairs. This Analysis revealed a 6.2x order spend gap between multi item and single item orders. Customers who pick more than one item spend 143k Naira per order (Multi Item AOV), compared to 23K Naira for single item orders (Single Item AOV). Also, 47.09% of all orders contain multiple items(Multi Item Order%), meaning more than half of all transactions are single item orders that is an immediate cross sell opportunity. Converting just 10% of these single item orders to add one more thing to their order, would generate 367.88M Naira in incremental revenue without customer acquisition spend.
 
 # DETAILED FINDINGS AND STRATEGIC PAIRINGS
-**1. High Volume Does Not Equal High Margin:** Mama Gold Parboiled Rice 10kg and Kings Vegetable Cooking Oil 3L, Despite our top pair products leading in volume (2812 orders),having strong organic demand (7.83 lift) and 167k revenue, but thin 16.0% margin. Do not spend more trying to promote or giving discount, promote via checkout placement. Because its already a popular pair but drives low margin.
-**2. High Margin Pair For Promotion:** This Product Pair, Logitech Wireless Optical Mouse and USB-C Multiport HDMI Hub has strong customer affinity paired with a healthy 45.9% profit margin with only 256 orders together. Customers who buy the anchor item are 4.76x(lift) more likely to add this companion, only 11.73% (confidence) who pick product A pick Product B the remaining which is more than half of the customers who pick product A do not add product B, creating a huge opportunity to grow attachment rates through a targeted 10-15% pair discount.
-**3. High Lift "Hidden Gem":** This Product Pair, Lenovo Thinkpad14 and Logitech Optical Mouse despite smaller overall store volume (0.42% Support), this pair exhibits the strongest behavioral link (14.32x Lift), with over half of primary item buyers adding the companion(53.31% Confidence). Because its profit margin is thin (12.5%), discounting would erode profit. Deploy automated "Customers Also Bought" product page widgets to capture high intent add on sales at full prices.
-**4.High Revenue Does Not Equal High Margin:** This Product Pair, Iphone pair 13 286Gb and Tempered Glass Screen Protector, despite moderate order volume (465 orders), this high ticket pairing generates the highest total pair revenue in the store (388k) with a massive 9.03x Lift and 54.83% Confidence. Because its profit margin is thin (11.0%), discounting would wipe out profitability. Feature this pair prominently in full price suggestion in the shopping cart to boost total sales without cutting into its thin profit margin.
+
+**1. High Volume Does Not Equal High Margin(Mama Gold Parboiled Rice 10kg and Kings Vegetable Cooking Oil 3L):** Despite our top pair products leading in volume (2812 orders together) with strong organic demand (7.83 lift) and 167k in revenue, but thin 16.0% profit margin. Nearly two thirds (64.78% Confidence) of customers who buy Mama Gold Parboiled Rice 10kg automatically add Kings Vegetable Cooking Oil 3L. Because customers already buy these essentials together naturally, the business should avoid spending on ads or discounts and instead promote via checkout placement to protect margins.
+
+**2. High Margin Pair For Promotion(Logitech Wireless Optical Mouse and USB-C Multiport HDMI Hub):** This pair has strong customer affinity 4.76x(lift) with a healthy 45.9% profit margin across 256 orders together. Currently, only 11.73%(Confidence) of shoppers who buy Logitech Wireless Optical Mouse also add the USB-C Multiport HDMI Hub meaning more than half of the customers check out with out it. This creates a prime opportunity to grow attachment rates and lift basket size through a targeted 10-15% pair discount without hurting profitability.
+
+**3. High Lift "Hidden Gem"(Lenovo Thinkpad14 and Logitech Optical Mouse despite):** Despite smaller overall store volume (0.42% Support and 282 orders together), this pair exhibits the strongest behavioral link catalog (14.32x Lift), with over half (53.31% Confidence) of Lenovo ThinkPad 14 buyers adding the Logitech Optical Mouse. Because its profit margin is thin (12.5%), discounting would erode profit. Deploy automated "Customers Also Bought" product page widgets to capture high intent add on sales at full prices.
+
+**4.High Revenue Does Not Equal High Margin(Iphone pair 13 286Gb and Tempered Glass Screen Protector):** Despite moderate order volume (465 orders), this high ticket pairing generates the highest total pair revenue in the store (388k) with a massive 9.03x Lift and 54.83% Confidence(more than half of Iphone 13 256GB buyers add the Tempered Glass Screen Protector). Because its profit margin is thin (11.0%), discounting would wipe out profitability. Feature this pair prominently in full price suggestion in the shopping cart to boost total sales without cutting into its thin profit margin.
+
+# DATA MODELING & METHODOLOOGY 
+
+To evaluate all product combinations dynamically without exploding the fact table, I built a Star Schema paired with a disconnected bridge table:
+
+**. Star Schema:** Connected Fact_Sales to Dim_Products and Dim_Date via active one to many relationships.
+
+**. Upstream ETL (Power Query):** Calculated post-discount net profit at row level (Line Profit = [Line Total] - ([Unit Cost] * [Quantity])), keeping downstream DAX aggregations fast and accurate.
+
+**. Disconnected Combination Table ( Product Pair ):** Generated unique non-repeating pairs across all 42 distinct products using [ID_A] < [ID_B] (861 combinations), eliminating duplicate reverse pairs (A + B VS B + A) and self pairings.
+
+**. Centralized Measure Table (_Measures):** Organized all dynamic KPIs, basket metrics, and scenario projections into a dedicated measure folder.
