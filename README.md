@@ -34,3 +34,9 @@ To evaluate all product combinations dynamically without exploding the fact tabl
 **. Centralized Measure Table (_Measures):** Organized all dynamic KPIs, basket metrics, and scenario projections into a dedicated measure folder.
 
 ![Dashboard Overview](https://github.com/ebubeAtuanya/Market-Basket-Analysis/blob/main/Images/DataModel.png)
+
+# LIMITATIONS & FUTURE SCOPE
+**. Return & Cancellation Dynamics:** This analysis focuses exclusively on Completed orders to measure realized sales and margins. Incorporating Returned and Cancelled order patterns in future iterations would help identify product pairs with high return rates before promoting them in bundle campaigns.
+**. Pairwise Combinations Only(2-Item Baskets):** This analysis evaluates two product pairings ( Product A + Product B ) rather than 3+ item bundles. Extending the model to multi-item association rules would uncover larger bundle opportunities.
+**. Directional Confidence ( A-B VS B-A):** The disconnected Product Pair table Uses [ID A] < [ID B] to avoid duplicate rows, Confidence % is measureed from Product A to Product B. Evaluating reverse directionality (Product B - Product A) would confirm which item acts as the primary anchor vs add on.
+**. No Inventory or Stockout Tracking:** Sale records only show completed, returned and cancelled purchases. If a companion product ran out of stock during the year, customers couldn't buy it together with the main item, making its Order Together count look lower than actual customer demand.
