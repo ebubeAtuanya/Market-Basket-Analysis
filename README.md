@@ -10,6 +10,8 @@ E-commerce teams often rely on intuition or raw sales volume when setting up "Fr
 
 # DETAILED FINDINGS AND STRATEGIC PAIRINGS
 
+Evaluating **861 unique product combinations** across **42 distinct products** (filtered to pairs with **200+ orders together** to remove low-volume statistical noise and focus on commercially scalable bundles) revealed four key pairings opportunity:
+
 **1. High Volume Does Not Equal High Margin(Mama Gold Parboiled Rice 10kg and Kings Vegetable Cooking Oil 3L):** Despite our top pair products leading in volume (2492 orders together) with strong organic demand (7.82 lift) and ₦149,992,385M in revenue, but thin 16.1% profit margin. Nearly two thirds (64.86% Confidence) of customers who buy Mama Gold Parboiled Rice 10kg automatically add Kings Vegetable Cooking Oil 3L. Because customers already buy these essentials together naturally, the business should avoid spending on ads or discounts and instead promote via checkout placement to protect margins.
 
 **2. High Margin Pair For Promotion(Logitech Wireless Optical Mouse and USB-C Multiport HDMI Hub):** This pair has strong customer affinity 4.70x(lift) with a healthy 45.9% profit margin across 219 orders together. Currently, only 11.45%(Confidence) of shoppers who buy Logitech Wireless Optical Mouse also add the USB-C Multiport HDMI Hub meaning more than half of the customers check out with out it. This creates a prime opportunity to grow attachment rates and lift basket size through a targeted 10-15% pair discount without hurting profitability.
